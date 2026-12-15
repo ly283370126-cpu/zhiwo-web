@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>知我控制台 — 职业轨迹与今日变化</title>
+  <meta name="description" content="极简 AI 职业规划工作台：结合个人经历、每日岗位变化（快变量）与年度宏观供给（慢变量），输出可溯源的每日研判。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="返回知我官网首页" style="color:inherit;text-decoration:none;">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">知我</span>
+      </a>
+      <nav class="nav-tabs" role="tablist" aria-label="主导航">
+        <button class="nav-tab is-active" role="tab" aria-selected="true" data-view="overview" id="tab-overview">总览</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="jobs" id="tab-jobs">岗位动态</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="profile" id="tab-profile">我的经历</button>
+      </nav>
+      <div class="topbar-meta">
+        <a class="icon-btn" href="index.html" style="text-decoration:none;">官网首页</a>
+        <span id="today-date" class="meta-date">2026 年 12 月 15 日</span>
+        <button class="icon-btn" id="open-ai-settings" type="button" title="模型与数据设置">设置</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="view is-active" id="view-overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="hero-row">
+        <div>
+          <h1 class="hero-title">职业轨迹与今日变化</h1>
+          <p class="hero-subtitle">基于公开岗位变化与年度宏观数据，结合你的经历动态推演</p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-secondary" type="button" id="btn-run-analysis">重新研判</button>
+          <button class="btn btn-primary" type="button" id="btn-go-profile">导入经历</button>
+        </div>
+      </div>
+
+      <div class="grid-main">
+        <div class="col-left">
+          <article class="card card-brief">
+            <div class="card-head">
+              <h2 class="card-title">今日 AI 研判</h2>
+              <span class="card-tag" id="analysis-mode-tag">本地规则引擎 · 可选接模型</span>
+            </div>
+            <ul class="brief-list" id="brief-list"></ul>
+            <div class="card-foot">
+              <span id="analysis-footnote">数据口径：示例演示数据 + 你的本地经历 · 更新于今日</span>
+              <button class="text-link" type="button" id="btn-inspect-gaps">查看技能差集 →</button>
+            </div>
+          </article>
+
+          <article class="card card-timeline">
+            <div class="card-head">
+              <h2 class="card-title">职业主线演进</h2>
+              <span class="card-tag">点击节点查看详情</span>
+            </div>
+            <div class="timeline-track" id="timeline-track" role="list"></div>
+            <div class="timeline-detail" id="timeline-detail" aria-live="polite"></div>
+          </article>
+        </div>
+
+        <div class="col-right">
+          <article class="card card-metrics">
+            <div class="card-head">
+              <h2 class="card-title">快变量 · 每日岗位动态</h2>
+              <span class="card-tag">示例口径</span>
+            </div>
+            <div class="metric-pair">
+              <div class="metric-item">
+                <div class="metric-value tabular" id="metric-new-jobs">+18</div>
+                <div class="metric-label">追踪岗位新增（近 24 小时）</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-value tabular" id="metric-skill-shifts">3 项</div>
+                <div class="metric-label">JD 高频技能漂移</div>
+              </div>
+            </div>
+            <div class="spark-wrap">
+              <svg id="job-sparkline" class="sparkline" viewBox="0 0 320 64" role="img" aria-label="近 14 日追踪岗位新增趋势折线图"></svg>
+              <div class="spark-axis">
+                <span>14 天前</span>
+                <span id="spark-hover-readout" class="tabular">今日 +18</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card-macro">
+            <div class="card-head">
+              <h2 class="card-title">慢变量 · 年度宏观供给</h2>
+              <span class="card-tag">年度参考（非实时）</span>
+            </div>
+            <div class="macro-row">
+              <span class="macro-label">全国高校毕业生规模</span>
+              <span class="macro-val tabular">1,222 万</span>
+            </div>
+            <div class="macro-row">
+              <span class="macro-label">说明与更新周期</span>
+              <span class="macro-val macro-muted">按年度公报更新</span>
+            </div>
+            <p class="macro-note">高校毕业生人数不会按日波动；此处仅作年度竞争水位参考，不绘制伪实时日曲线。</p>
+            <div class="card-foot">
+              <span>口径：教育部公开信息示例 · 请以当年官方公报为准</span>
+            </div>
+          </article>
+
+          <article class="card card-showcase">
+            <div class="card-head">
+              <h2 class="card-title">动态解读</h2>
+              <div class="showcase-controls">
+                <button class="text-link" type="button" id="btn-scene-prev" aria-label="上一章">上一章</button>
+                <button class="text-link" type="button" id="btn-scene-toggle">暂停</button>
+                <button class="text-link" type="button" id="btn-scene-next" aria-label="下一章">下一章</button>
+              </div>
+            </div>
+            <div class="canvas-stage">
+              <canvas id="motion-canvas" width="640" height="260" aria-label="动态轨迹可视化"></canvas>
+              <div class="canvas-caption">
+                <span class="caption-index tabular" id="scene-index">01 / 03</span>
+                <span class="caption-title" id="scene-title">能力收敛 · 从工具使用到稳定成品</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-jobs" role="tabpanel" aria-labelledby="tab-jobs" hidden>
+      <div class="hero-row">
+        <div>
+          <h1 class="hero-title">岗位动态与 JD 差集</h1>
+          <p class="hero-subtitle">粘贴你盯住的真实招聘 JD，自动提取关键词并与你的当前经历做差集比对</p>
+        </div>
+      </div>
+
+      <div class="grid-two">
+        <article class="card">
+          <div class="card-head">
+            <h2 class="card-title">新增追踪岗位（本地保存）</h2>
+            <span class="card-tag">零反爬 · 手动粘贴直入</span>
+          </div>
+          <form id="jd-form" class="form-stack">
+            <label class="field">
+              <span class="field-label">岗位名称</span>
+              <input type="text" id="jd-title" placeholder="例如：AI 内容产品运营 / 视频工作流工程师" required />
+            </label>
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label">来源说明</span>
+                <input type="text" id="jd-source" placeholder="例如：企业官网 / 公开招聘页" />
+              </label>
+              <label class="field">
+                <span class="field-label">薪资区间（可选）</span>
+                <input type="text" id="jd-salary" placeholder="例如：15k–25k" />
+              </label>
+            </div>
+            <label class="field">
+              <span class="field-label">岗位要求 / JD 正文</span>
+              <textarea id="jd-body" rows="5" placeholder="粘贴目标岗位的职责和任职要求，系统会提取核心能力词并与你的经历比对……" required></textarea>
+            </label>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">加入追踪并分析</button>
+              <button class="btn btn-secondary" type="button" id="btn-reset-jds">恢复示例岗位</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2 class="card-title">已追踪岗位与匹配度</h2>
+            <span class="card-tag tabular" id="jd-count-label">3 个岗位</span>
+          </div>
+          <div class="jd-list" id="jd-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="view-profile" role="tabpanel" aria-labelledby="tab-profile" hidden>
+      <div class="hero-row">
+        <div>
+          <h1 class="hero-title">我的经历与目标锚点</h1>
+          <p class="hero-subtitle">所有内容仅保存在当前浏览器本地，不上传至任何外部服务器</p>
+        </div>
+      </div>
+
+      <div class="grid-two">
+        <article class="card">
+          <div class="card-head">
+            <h2 class="card-title">编辑个人画像</h2>
+            <span class="card-tag">本地持久化</span>
+          </div>
+          <form id="profile-form" class="form-stack">
+            <label class="field">
+              <span class="field-label">当前阶段与角色</span>
+              <input type="text" id="profile-current" placeholder="例如：内容创作者 / 设计师 / 产品运营" />
+            </label>
+            <label class="field">
+              <span class="field-label">长期目标方向</span>
+              <input type="text" id="profile-goal" placeholder="例如：AI 工作流创作者 / 独立产品开发者" />
+            </label>
+            <label class="field">
+              <span class="field-label">已掌握技能与关键词（逗号分隔）</span>
+              <input type="text" id="profile-skills" placeholder="例如：短视频剪辑, AI 提示词, 工作流自动化, Python, 脚本文案" />
+            </label>
+            <label class="field">
+              <span class="field-label">关键经历与代表成品</span>
+              <textarea id="profile-experience" rows="5" placeholder="写下你的项目、作品链接、量化成果或不想妥协的边界（如零成本/低成本原则）……"></textarea>
+            </label>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">保存并重新研判</button>
+              <button class="btn btn-secondary" type="button" id="btn-export-profile">导出 JSON</button>
+              <button class="btn btn-secondary" type="button" id="btn-export-md">导出 me/now.md</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2 class="card-title">能力缺口汇总（相对追踪岗位）</h2>
+            <span class="card-tag">实时计算</span>
+          </div>
+          <div id="gap-summary" class="gap-summary"></div>
+          <div class="card-foot">
+            <span>提示：导入更多真实 JD 后，缺口优先级会更贴近真实市场</span>
+          </div>
+        </article>
+      </div>
+
+      <article class="card section-gap">
+        <div class="card-head">
+          <h2 class="card-title">架构对标与变更轨迹</h2>
+          <span class="card-tag tabular" id="history-count-label">10 个对标项目 · 双时态追踪</span>
+        </div>
+        <div class="subgrid-two">
+          <div>
+            <h3 class="mini-title">GitHub 10 大开源对标项目（已入库）</h3>
+            <div class="bench-list" id="benchmark-list"></div>
+          </div>
+          <div>
+            <h3 class="mini-title">最近变更轨迹（双时态 recordedAt）</h3>
+            <div class="history-list" id="history-list"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="ai-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title">
+      <div class="card-head">
+        <h2 class="card-title" id="ai-modal-title">模型接入设置（可选）</h2>
+        <button class="icon-btn" id="close-ai-modal" type="button">关闭</button>
+      </div>
+      <p class="modal-desc">默认使用纯本地规则差集引擎（零成本、离线可用）。如需接入自己的 OpenAI 兼容接口生成深度研判，可填写以下参数，密钥仅保存在当前浏览器。</p>
+      <form id="ai-settings-form" class="form-stack">
+        <label class="field">
+          <span class="field-label">接口地址（Base URL）</span>
+          <input type="url" id="ai-base-url" placeholder="例如：https://api.deepseek.com/v1" />
+        </label>
+        <label class="field">
+          <span class="field-label">模型名称</span>
+          <input type="text" id="ai-model" placeholder="例如：deepseek-chat" />
+        </label>
+        <label class="field">
+          <span class="field-label">API 密钥（留空则使用本地引擎）</span>
+          <input type="password" id="ai-api-key" placeholder="sk-..." autocomplete="off" />
+        </label>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">保存设置</button>
+          <button class="btn btn-secondary" type="button" id="btn-clear-ai">清空密钥</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

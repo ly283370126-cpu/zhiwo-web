@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>知我 — 看清每日岗位变化，走稳你的职业主线</title>
+  <meta name="description" content="极简 AI 职业规划网站：快慢变量分层、确定性防编造校验、双时态变更轨迹与本地优先隐私边界。" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a class="brand brand-link" href="index.html" aria-label="知我首页">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">知我</span>
+      </a>
+      <nav class="nav-tabs" aria-label="站点导航">
+        <a class="nav-tab nav-anchor is-active" href="#top">首页</a>
+        <a class="nav-tab nav-anchor" href="#philosophy">产品理念</a>
+        <a class="nav-tab nav-anchor" href="#benchmarks">架构对标</a>
+        <a class="nav-tab nav-anchor" href="app.html">控制台</a>
+      </nav>
+      <div class="topbar-meta">
+        <a class="btn btn-secondary btn-compact" href="app.html">进入控制台</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="lp-hero container">
+      <div class="lp-hero-grid">
+        <div class="lp-hero-copy">
+          <p class="lp-eyebrow">个人职业规划与动态研判</p>
+          <h1 class="lp-headline">看清每日岗位变化，<br />走稳你的职业主线。</h1>
+          <p class="lp-lead">
+            把经历留给本地，把变化交给证据。以快慢变量分层与防编造校验，每天为你更新真正有依据的下一步。
+          </p>
+          <div class="lp-cta-row">
+            <a class="btn btn-primary btn-lg" href="app.html">进入控制台</a>
+            <a class="btn btn-secondary btn-lg" href="#philosophy">查看原理</a>
+          </div>
+          <p class="lp-footnote">纯本地运行 · 零外部上传 · 与个人私有知识库完全解耦</p>
+        </div>
+
+        <div class="lp-hero-visual">
+          <div class="lp-stage-frame">
+            <canvas id="hero-canvas" width="960" height="680" aria-label="知我动态轨迹交互预览"></canvas>
+            <div class="lp-stage-bar">
+              <div class="lp-stage-meta">
+                <span class="caption-index tabular" id="hero-scene-index">01 / 03</span>
+                <span class="lp-stage-label" id="hero-scene-label">动态轨迹预览</span>
+              </div>
+              <div class="lp-stage-controls">
+                <button class="text-link" type="button" id="hero-prev">上一幕</button>
+                <button class="text-link" type="button" id="hero-toggle">暂停</button>
+                <button class="text-link" type="button" id="hero-next">下一幕</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section" id="philosophy">
+      <div class="container">
+        <div class="lp-section-head">
+          <p class="lp-eyebrow">设计原则</p>
+          <h2 class="lp-section-title">先守住事实边界，再谈智能推演</h2>
+        </div>
+
+        <div class="lp-pillars">
+          <article class="lp-pillar">
+            <div class="lp-pillar-num tabular">01 · 快慢变量分层</div>
+            <h3 class="lp-pillar-title">拒绝伪实时焦虑曲线</h3>
+            <p class="lp-pillar-desc">
+              每日岗位增减与 JD 技能漂移作为快变量按日追踪；高校毕业生规模等宏观统计作为年度慢变量标明公报口径，绝不做虚假日波动插值。
+            </p>
+          </article>
+          <article class="lp-pillar">
+            <div class="lp-pillar-num tabular">02 · 确定性防编造</div>
+            <h3 class="lp-pillar-title">先规则核验，再大模型研判</h3>
+            <p class="lp-pillar-desc">
+              借鉴 Resume-Matcher 思路：关键词命中、技能缺口排序与原文证据片段全部由确定性代码算出，大模型提示词硬性禁止编造未提供的数据。
+            </p>
+          </article>
+          <article class="lp-pillar">
+            <div class="lp-pillar-num tabular">03 · 双时态与隐私边界</div>
+            <h3 class="lp-pillar-title">轨迹可回溯，数据归自己</h3>
+            <p class="lp-pillar-desc">
+              借鉴 Graphiti 双时态记录与本地 Markdown 导出规范，每次岗位或目标变更均记录生效与录入时间；私有知识库与对外展示站彻底隔离。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section lp-section-alt">
+      <div class="container lp-split">
+        <div>
+          <p class="lp-eyebrow">数据口径演示</p>
+          <h2 class="lp-section-title">把“今天该补什么”和“长期看什么”分开看</h2>
+          <p class="lp-lead-sm">
+            切换右侧口径，查看「知我」如何用两种完全不同的更新节奏与展示语言对待两类信号，避免把年度噪音误判成每日指令。
+          </p>
+          <div class="lp-mode-switch" role="tablist" aria-label="信号口径切换">
+            <button class="lp-switch-btn is-active" type="button" role="tab" aria-selected="true" data-mode="fast">快变量 · 岗位动态</button>
+            <button class="lp-switch-btn" type="button" role="tab" aria-selected="false" data-mode="slow">慢变量 · 年度宏观</button>
+          </div>
+        </div>
+
+        <article class="card lp-demo-card" aria-live="polite">
+          <div class="card-head">
+            <h3 class="card-title" id="demo-card-title">快变量 · 每日岗位动态</h3>
+            <span class="card-tag" id="demo-card-tag">示例口径 · 按日/按周</span>
+          </div>
+          <div class="lp-demo-num tabular" id="demo-card-num">+18</div>
+          <p class="lp-demo-sub" id="demo-card-sub">近 24 小时追踪方向新增匹配岗位（控制台支持粘贴真实 JD 即时比对）</p>
+          <div class="lp-demo-bars" id="demo-bars"></div>
+          <div class="card-foot">
+            <span id="demo-card-foot">来源说明：真实使用时走公开招聘页或手动粘贴 JD，零反爬风险</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lp-section" id="benchmarks">
+      <div class="container">
+        <div class="lp-section-head lp-head-row">
+          <div>
+            <p class="lp-eyebrow">架构对标</p>
+            <h2 class="lp-section-title">收录 GitHub 10 大同类型开源项目</h2>
+          </div>
+          <a class="text-link lp-head-link" href="BENCHMARKS.md">查看完整对标清单 →</a>
+        </div>
+
+        <div class="lp-bench-grid" id="lp-bench-grid"></div>
+      </div>
+    </section>
+
+    <section class="lp-closing">
+      <div class="container lp-closing-inner">
+        <div>
+          <h2 class="lp-closing-title">把精力留给成品，把校对交给知我。</h2>
+          <p class="lp-closing-sub">双击本地文件即开即用，支持一键导出 <code>me.md</code> 与 <code>now.md</code>。</p>
+        </div>
+        <div class="lp-cta-row">
+          <a class="btn btn-primary btn-lg" href="app.html">打开交互控制台</a>
+          <a class="btn btn-secondary btn-lg" href="DATA_CONTRACT.md">查看数据契约</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="container lp-footer-inner">
+      <span>知我 · 独立极简职业规划原型</span>
+      <span>本地优先 · 严禁混入私有记忆库与明文密钥</span>
+    </div>
+  </footer>
+
+  <script src="landing.js"></script>
+</body>
+</html>
